@@ -10,6 +10,34 @@ end
 
 describe("python: google_docstrings", function()
     describe("func", function()
+        it("places docstrings inside functions and classes with header comments", function()
+            local source = [[
+        class Foo:  # noqa|cursor|
+            pass
+
+        def foo(
+            arg,
+        ):  # noqa|cursor|
+            pass
+        ]]
+            local expected = [[
+        class Foo:  # noqa
+            """[TODO:description]"""
+            pass
+
+        def foo(
+            arg,
+        ):  # noqa
+            """[TODO:description]
+
+            Args:
+                arg ([TODO:parameter]): [TODO:description]
+            """
+            pass
+        ]]
+            assert.equal(expected, make_google_docstrings(source))
+        end)
+
         it("works with an empty function", function()
             local source = [[
         def foo():|cursor|

@@ -133,6 +133,13 @@ local function get_place_pos(parent, position, append, typ)
 
     if append.position == "after" and not vim.tbl_contains(append.disabled or {}, typ) then
         local child_node = nodes:matching_child_nodes(parent, append.child_name)[1]
+        if child_node and append.ignore_header_comment then
+            local child_row, child_col = child_node:start()
+            local line = vim.api.nvim_buf_get_lines(0, child_row, child_row + 1, false)[1] or ""
+            if line:sub(1, child_col):match("%S") then
+                child_node = nil
+            end
+        end
         if not child_node and append.fallback then
             local fallback = nodes:matching_child_nodes(parent, append.fallback)[1]
             if fallback then

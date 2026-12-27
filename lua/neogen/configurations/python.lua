@@ -466,7 +466,13 @@ return {
     generator = nil,
     template = template
         :config({
-            append = { position = "after", child_name = "comment", fallback = "block", disabled = { "file" } },
+            append = {
+                position = "after",
+                child_name = "comment",
+                fallback = "block",
+                disabled = { "file" },
+                ignore_header_comment = true,
+            },
             position = function(node, type)
                 if type == "file" then
                     -- Checks if the file starts with #!, that means it's a shebang line
