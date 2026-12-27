@@ -27,6 +27,7 @@ local neogen_template = {
 ---
 ---@class neogen.TemplateConfig.Append
 ---@field child_name string Which child node to use for appending the annotation
+---@field ignore_header_comment? boolean Ignore a child comment with code before it on the same line
 ---@field fallback string Node to fallback if `child_name` is not found
 ---@field position "'after'"|"'before'" Place the annotation relative to position with `child_name` or `fallback`
 ---@field disabled? table Disable custom placement for provided types
